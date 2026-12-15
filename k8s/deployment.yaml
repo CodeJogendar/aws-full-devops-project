@@ -1,0 +1,27 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: aws-full-app
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: aws-full-app
+
+  template:
+    metadata:
+      labels:
+        app: aws-full-app
+
+    spec:
+      containers:
+        - name: aws-full-container
+          image: aws-full-project:v1
+          imagePullPolicy: Never
+
+          ports:
+            - containerPort: 8000
